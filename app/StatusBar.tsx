@@ -1,4 +1,5 @@
 import type { Puzzle } from "../core/mod.ts";
+import { GoalTracker } from "./GoalTracker.tsx";
 
 export function StatusBar({ puzzle, par }: { puzzle: Puzzle; par: number }) {
   return (
@@ -11,6 +12,8 @@ export function StatusBar({ puzzle, par }: { puzzle: Puzzle; par: number }) {
       <dd>{puzzle.pushes}</dd>
       <dt>Par</dt>
       <dd>{par} moves</dd>
+      <dt>Goals Filled</dt>
+      <GoalTracker puzzle={puzzle} />
     </dl>
   );
 }
