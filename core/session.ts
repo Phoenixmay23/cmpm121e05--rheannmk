@@ -19,7 +19,7 @@ export interface SessionState {
   /** Index into LEVELS. */
   readonly level: number;
   readonly puzzle: Puzzle;
-  readonly past: Puzzle[];
+  readonly past: readonly Puzzle[];
 }
 
 export function startLevel(level: number): SessionState {
@@ -36,8 +36,9 @@ export function update(state: SessionState, command: Command): SessionState {
     case "move": {
       if (isSolved(state.puzzle)) return state;
       const puzzle = move(state.puzzle, command.direction);
-      state.past.push(state.puzzle);
-      return puzzle === state.puzzle ? state : { ...state, puzzle };
+      return puzzle === state.puzzle
+        ? state
+        : { ...state, puzzle, past: [...state.past, state.puzzle] };
     }
     case "restart":
       return startLevel(state.level);
